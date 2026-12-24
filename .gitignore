@@ -6,6 +6,15 @@ build/
 install/
 log/
 
+# Third-party ROS packages (separate Git repos)
+turtlebot3_ws/src/DynamixelSDK/
+turtlebot3_ws/src/turtlebot3/
+turtlebot3_ws/src/turtlebot3_msgs/
+
+# Simulator runtime files
+warehouse_sim.log
+warehouse_sim.pid
+
 # Python
 __pycache__/
 *.py[cod]

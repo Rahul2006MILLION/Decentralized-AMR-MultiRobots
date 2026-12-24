@@ -1,21 +1,23 @@
 #!/usr/bin/env bash
 set -eo pipefail
 
+PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
 echo "======================================"
 echo "   WAREHOUSE MULTI-ROBOT SIMULATOR"
 echo "======================================"
 
 source /opt/ros/jazzy/setup.bash
-source "$HOME/turtlebot3_ws/install/setup.bash"
+source "$PROJECT_DIR/turtlebot3_ws/install/setup.bash"
 
 export TURTLEBOT3_MODEL=waffle
 
-export GZ_SIM_RESOURCE_PATH="$HOME/turtlebot3_ws/src/turtlebot3_simulations/turtlebot3_gazebo/models:${GZ_SIM_RESOURCE_PATH:-}"
+export GZ_SIM_RESOURCE_PATH="$PROJECT_DIR/turtlebot3_ws/src/turtlebot3_simulations/turtlebot3_gazebo/models:${GZ_SIM_RESOURCE_PATH:-}"
 
-WORLD="$HOME/Downloads/warehouse_world.sdf"
-MODEL_DIR="$HOME/warehouse_robot_models"
-DEFAULT_MODEL="$HOME/turtlebot3_ws/install/turtlebot3_gazebo/share/turtlebot3_gazebo/models/turtlebot3_waffle/model.sdf"
-LOG="$HOME/warehouse_sim.log"
+WORLD="$PROJECT_DIR/Downloads/warehouse_world.sdf"
+MODEL_DIR="$PROJECT_DIR/warehouse_robot_models"
+DEFAULT_MODEL="$PROJECT_DIR/turtlebot3_ws/install/turtlebot3_gazebo/share/turtlebot3_gazebo/models/turtlebot3_waffle/model.sdf"
+LOG="$PROJECT_DIR/warehouse_sim.log"
 
 if [[ ! -f "$WORLD" ]]; then
     echo "ERROR: Warehouse world not found."
@@ -27,7 +29,7 @@ if ! gz service -l 2>/dev/null | grep -q "/world/lightweight_warehouse/create"; 
     echo "[1/5] Starting warehouse simulation server..."
     gz sim -s -v 3 "$WORLD" --render-engine ogre > "$LOG" 2>&1 &
     SERVER_PID=$!
-    echo "$SERVER_PID" > "$HOME/warehouse_sim.pid"
+    echo "$SERVER_PID" > "$PROJECT_DIR/warehouse_sim.pid"
 else
     echo "[1/5] Warehouse server already running."
 fi

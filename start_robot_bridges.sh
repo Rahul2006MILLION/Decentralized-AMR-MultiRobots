@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 set -e
 
+PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
 source /opt/ros/jazzy/setup.bash
-source ~/turtlebot3_ws/install/setup.bash
+source "$PROJECT_DIR/turtlebot3_ws/install/setup.bash"
 
 echo "Starting ROS 2 <-> Gazebo bridges..."
 

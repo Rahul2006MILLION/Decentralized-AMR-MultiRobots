@@ -1,12 +1,14 @@
 from pathlib import Path
 import re
 
-source = Path.home() / (
+project_dir = Path(__file__).resolve().parent
+
+source = project_dir / (
     "turtlebot3_ws/install/turtlebot3_gazebo/share/"
     "turtlebot3_gazebo/models/turtlebot3_waffle/model.sdf"
 )
 
-output = Path.home() / "warehouse_robot_models"
+output = project_dir / "warehouse_robot_models"
 output.mkdir(exist_ok=True)
 
 if not source.exists():

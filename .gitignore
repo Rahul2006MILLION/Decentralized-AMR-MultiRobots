@@ -1,0 +1,17 @@
+# ROS 2 / colcon build artifacts
+turtlebot3_ws/build/
+turtlebot3_ws/install/
+turtlebot3_ws/log/
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# OS / Editor
+.DS_Store
+*.swp
+*~

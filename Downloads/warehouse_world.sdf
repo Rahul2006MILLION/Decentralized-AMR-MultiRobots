@@ -1,0 +1,223 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <world name="lightweight_warehouse">
+    <!-- Listing any plugin here disables Gazebo defaults, so Physics must be listed too. -->
+    <plugin filename="gz-sim-physics-system"
+            name="gz::sim::systems::Physics">
+    </plugin>
+
+    <plugin filename="gz-sim-scene-broadcaster-system"
+            name="gz::sim::systems::SceneBroadcaster">
+    </plugin>
+
+    <plugin filename="gz-sim-user-commands-system"
+            name="gz::sim::systems::UserCommands">
+    </plugin>
+
+    <gravity>0 0 -9.81</gravity>
+    <physics name="lightweight_physics" type="ode">
+      <max_step_size>0.01</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <scene>
+      <ambient>0.65 0.65 0.65 1</ambient>
+      <background>0.82 0.84 0.86 1</background>
+      <shadows>false</shadows>
+    </scene>
+
+    <light name="warehouse_light" type="directional">
+      <cast_shadows>false</cast_shadows>
+      <pose>0 0 15 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <direction>-0.2 0.3 -1</direction>
+    </light>
+
+    <!-- 24 m x 16 m floor -->
+    <model name="warehouse_floor">
+      <static>true</static>
+      <link name="floor">
+        <collision name="floor_collision">
+          <geometry><box><size>24 16 0.1</size></box></geometry>
+        </collision>
+        <visual name="floor_visual">
+          <geometry><box><size>24 16 0.1</size></box></geometry>
+          <material><ambient>0.72 0.72 0.72 1</ambient><diffuse>0.72 0.72 0.72 1</diffuse></material>
+        </visual>
+      </link>
+      <pose>0 0 -0.05 0 0 0</pose>
+    </model>
+
+    <!-- Perimeter walls: 0.2 m thick, 2.5 m high -->
+    <model name="north_wall"><static>true</static><pose>0 7.9 1.25 0 0 0</pose><link name="wall">
+      <collision name="c"><geometry><box><size>24 0.2 2.5</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>24 0.2 2.5</size></box></geometry><material><ambient>0.48 0.50 0.52 1</ambient><diffuse>0.48 0.50 0.52 1</diffuse></material></visual>
+    </link></model>
+    <model name="south_wall"><static>true</static><pose>0 -7.9 1.25 0 0 0</pose><link name="wall">
+      <collision name="c"><geometry><box><size>24 0.2 2.5</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>24 0.2 2.5</size></box></geometry><material><ambient>0.48 0.50 0.52 1</ambient><diffuse>0.48 0.50 0.52 1</diffuse></material></visual>
+    </link></model>
+    <model name="west_wall"><static>true</static><pose>-11.9 0 1.25 0 0 0</pose><link name="wall">
+      <collision name="c"><geometry><box><size>0.2 16 2.5</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.2 16 2.5</size></box></geometry><material><ambient>0.48 0.50 0.52 1</ambient><diffuse>0.48 0.50 0.52 1</diffuse></material></visual>
+    </link></model>
+    <model name="east_wall"><static>true</static><pose>11.9 0 1.25 0 0 0</pose><link name="wall">
+      <collision name="c"><geometry><box><size>0.2 16 2.5</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.2 16 2.5</size></box></geometry><material><ambient>0.48 0.50 0.52 1</ambient><diffuse>0.48 0.50 0.52 1</diffuse></material></visual>
+    </link></model>
+
+    <!-- Five rack rows. Each has a simplified collision volume and low-detail shelf visuals.
+         Rack footprint: 0.9 m x 10 m; aisle width between rows: 3.1 m. -->
+    <model name="rack_row_1">
+      <static>true</static>
+      <pose>-8 0 0 0 0 0</pose>
+      <link name="rack">
+        <collision name="rack_collision">
+          <geometry><box><size>0.9 10 1.8</size></box></geometry>
+          <pose>0 0 0.9 0 0 0</pose>
+        </collision>
+        <visual name="rack_backing">
+          <geometry><box><size>0.9 10 1.8</size></box></geometry>
+          <pose>0 0 0.9 0 0 0</pose>
+          <material><ambient>0.42 0.44 0.46 1</ambient><diffuse>0.42 0.44 0.46 1</diffuse></material>
+        </visual>
+        <visual name="shelf_beam_low">
+          <geometry><box><size>0.96 10 0.08</size></box></geometry>
+          <pose>0 0 0.45 0 0 0</pose>
+          <material><ambient>0.28 0.30 0.32 1</ambient><diffuse>0.28 0.30 0.32 1</diffuse></material>
+        </visual>
+        <visual name="shelf_beam_mid">
+          <geometry><box><size>0.96 10 0.08</size></box></geometry>
+          <pose>0 0 1.05 0 0 0</pose>
+          <material><ambient>0.28 0.30 0.32 1</ambient><diffuse>0.28 0.30 0.32 1</diffuse></material>
+        </visual>
+        <visual name="shelf_beam_top">
+          <geometry><box><size>0.96 10 0.08</size></box></geometry>
+          <pose>0 0 1.65 0 0 0</pose>
+          <material><ambient>0.28 0.30 0.32 1</ambient><diffuse>0.28 0.30 0.32 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="rack_row_2">
+      <static>true</static>
+      <pose>-4 0 0 0 0 0</pose>
+      <link name="rack">
+        <collision name="rack_collision">
+          <geometry><box><size>0.9 10 1.8</size></box></geometry>
+          <pose>0 0 0.9 0 0 0</pose>
+        </collision>
+        <visual name="rack_backing">
+          <geometry><box><size>0.9 10 1.8</size></box></geometry>
+          <pose>0 0 0.9 0 0 0</pose>
+          <material><ambient>0.42 0.44 0.46 1</ambient><diffuse>0.42 0.44 0.46 1</diffuse></material>
+        </visual>
+        <visual name="shelf_beam_low">
+          <geometry><box><size>0.96 10 0.08</size></box></geometry>
+          <pose>0 0 0.45 0 0 0</pose>
+          <material><ambient>0.28 0.30 0.32 1</ambient><diffuse>0.28 0.30 0.32 1</diffuse></material>
+        </visual>
+        <visual name="shelf_beam_mid">
+          <geometry><box><size>0.96 10 0.08</size></box></geometry>
+          <pose>0 0 1.05 0 0 0</pose>
+          <material><ambient>0.28 0.30 0.32 1</ambient><diffuse>0.28 0.30 0.32 1</diffuse></material>
+        </visual>
+        <visual name="shelf_beam_top">
+          <geometry><box><size>0.96 10 0.08</size></box></geometry>
+          <pose>0 0 1.65 0 0 0</pose>
+          <material><ambient>0.28 0.30 0.32 1</ambient><diffuse>0.28 0.30 0.32 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="rack_row_3">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="rack">
+        <collision name="rack_collision">
+          <geometry><box><size>0.9 10 1.8</size></box></geometry>
+          <pose>0 0 0.9 0 0 0</pose>
+        </collision>
+        <visual name="rack_backing">
+          <geometry><box><size>0.9 10 1.8</size></box></geometry>
+          <pose>0 0 0.9 0 0 0</pose>
+          <material><ambient>0.42 0.44 0.46 1</ambient><diffuse>0.42 0.44 0.46 1</diffuse></material>
+        </visual>
+        <visual name="shelf_beam_low">
+          <geometry><box><size>0.96 10 0.08</size></box></geometry>
+          <pose>0 0 0.45 0 0 0</pose>
+          <material><ambient>0.28 0.30 0.32 1</ambient><diffuse>0.28 0.30 0.32 1</diffuse></material>
+        </visual>
+        <visual name="shelf_beam_mid">
+          <geometry><box><size>0.96 10 0.08</size></box></geometry>
+          <pose>0 0 1.05 0 0 0</pose>
+          <material><ambient>0.28 0.30 0.32 1</ambient><diffuse>0.28 0.30 0.32 1</diffuse></material>
+        </visual>
+        <visual name="shelf_beam_top">
+          <geometry><box><size>0.96 10 0.08</size></box></geometry>
+          <pose>0 0 1.65 0 0 0</pose>
+          <material><ambient>0.28 0.30 0.32 1</ambient><diffuse>0.28 0.30 0.32 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="rack_row_4">
+      <static>true</static>
+      <pose>4 0 0 0 0 0</pose>
+      <link name="rack">
+        <collision name="rack_collision">
+          <geometry><box><size>0.9 10 1.8</size></box></geometry>
+          <pose>0 0 0.9 0 0 0</pose>
+        </collision>
+        <visual name="rack_backing">
+          <geometry><box><size>0.9 10 1.8</size></box></geometry>
+          <pose>0 0 0.9 0 0 0</pose>
+          <material><ambient>0.42 0.44 0.46 1</ambient><diffuse>0.42 0.44 0.46 1</diffuse></material>
+        </visual>
+        <visual name="shelf_beam_low">
+          <geometry><box><size>0.96 10 0.08</size></box></geometry>
+          <pose>0 0 0.45 0 0 0</pose>
+          <material><ambient>0.28 0.30 0.32 1</ambient><diffuse>0.28 0.30 0.32 1</diffuse></material>
+        </visual>
+        <visual name="shelf_beam_mid">
+          <geometry><box><size>0.96 10 0.08</size></box></geometry>
+          <pose>0 0 1.05 0 0 0</pose>
+          <material><ambient>0.28 0.30 0.32 1</ambient><diffuse>0.28 0.30 0.32 1</diffuse></material>
+        </visual>
+        <visual name="shelf_beam_top">
+          <geometry><box><size>0.96 10 0.08</size></box></geometry>
+          <pose>0 0 1.65 0 0 0</pose>
+          <material><ambient>0.28 0.30 0.32 1</ambient><diffuse>0.28 0.30 0.32 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="rack_row_5">
+      <static>true</static>
+      <pose>8 0 0 0 0 0</pose>
+      <link name="rack">
+        <collision name="rack_collision">
+          <geometry><box><size>0.9 10 1.8</size></box></geometry>
+          <pose>0 0 0.9 0 0 0</pose>
+        </collision>
+        <visual name="rack_backing">
+          <geometry><box><size>0.9 10 1.8</size></box></geometry>
+          <pose>0 0 0.9 0 0 0</pose>
+          <material><ambient>0.42 0.44 0.46 1</ambient><diffuse>0.42 0.44 0.46 1</diffuse></material>
+        </visual>
+        <visual name="shelf_beam_low">
+          <geometry><box><size>0.96 10 0.08</size></box></geometry>
+          <pose>0 0 0.45 0 0 0</pose>
+          <material><ambient>0.28 0.30 0.32 1</ambient><diffuse>0.28 0.30 0.32 1</diffuse></material>
+        </visual>
+        <visual name="shelf_beam_mid">
+          <geometry><box><size>0.96 10 0.08</size></box></geometry>
+          <pose>0 0 1.05 0 0 0</pose>
+          <material><ambient>0.28 0.30 0.32 1</ambient><diffuse>0.28 0.30 0.32 1</diffuse></material>
+        </visual>
+        <visual name="shelf_beam_top">
+          <geometry><box><size>0.96 10 0.08</size></box></geometry>
+          <pose>0 0 1.65 0 0 0</pose>
+          <material><ambient>0.28 0.30 0.32 1</ambient><diffuse>0.28 0.30 0.32 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>
